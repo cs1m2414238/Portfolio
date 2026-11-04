@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./css/styles.css">
   <link rel="stylesheet" href="./css/statpannel.css">
   <link rel="stylesheet" href="./css/terminal.css">
+  <link rel="stylesheet" href="./css/certificates.css">
   <link rel="stylesheet" href="./css/non-hero-compact.css">
   <link rel="stylesheet" href="./css/welcome.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -456,6 +457,22 @@
               </a>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates: add entries in assets/certificates/certificates.json. -->
+    <section class="section certificates-section" id="certificates" aria-labelledby="certificates-heading">
+      <div class="section-heading reveal">
+        <h2 id="certificates-heading">Certificates</h2>
+      </div>
+      <p class="certificates-intro">Course completions, certifications, and learning milestones.</p>
+      <div class="certificates-grid reveal" id="certificates-grid" hidden></div>
+      <div class="certificates-empty glass-card reveal" id="certificates-empty" role="status">
+        <span class="certificates-empty-icon" aria-hidden="true"><i class="fa-solid fa-award"></i></span>
+        <div>
+          <h3 id="certificates-empty-title">Certificates coming soon</h3>
+          <p id="certificates-empty-description">My certificates will be available here soon.</p>
         </div>
       </div>
     </section>
@@ -960,6 +977,7 @@
   <script src="./js/statpannel.js"></script>
   <script src="./js/terminal.js"></script>
   <script src="./js/script.js"></script>
+  <script src="./js/certificates.js"></script>
   <script src="./js/heading-alignment.js"></script>
   <script src="./js/graphql-client.js"></script>
   <script src="./js/keyboardlighting.js"></script>

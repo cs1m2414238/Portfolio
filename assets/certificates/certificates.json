@@ -1,0 +1,108 @@
+[
+  {
+    "title": "JavaScript (Intermediate)",
+    "issuer": "HackerRank",
+    "issued": "2026-10-26",
+    "file": "assets/certificates/javascript_intermediate certificate.pdf",
+    "autoImported": true,
+    "thumbnail": "assets/certificates/previews/javascript-intermediate-certificate-806b528d.jpg"
+  },
+  {
+    "title": "Codecure-AI Biohackathon - Finalist",
+    "issuer": "IIT (BHU), Varanasi · SPIRIT'26",
+    "file": "assets/certificates/Hackathon.png",
+    "thumbnail": "assets/certificates/previews/hackathon.jpg"
+  },
+  {
+    "title": "SQL (Basic)",
+    "issuer": "HackerRank",
+    "issued": "2026-09-23",
+    "file": "assets/certificates/sql_basic certificate.pdf",
+    "thumbnail": "assets/certificates/previews/sql-basic-certificate.jpg"
+  },
+  {
+    "title": "CSS (Basic)",
+    "issuer": "HackerRank",
+    "issued": "2026-09-22",
+    "file": "assets/certificates/css certificate.pdf",
+    "thumbnail": "assets/certificates/previews/css-certificate.jpg"
+  },
+  {
+    "title": "Adobe University Hackathon - Participation",
+    "issuer": "Adobe · Unstop",
+    "issued": "2026-08-09",
+    "file": "assets/certificates/Adobe.pdf",
+    "thumbnail": "assets/certificates/previews/adobe.jpg"
+  },
+  {
+    "title": "Getting Started with DevOps on AWS",
+    "issuer": "AWS Training & Certification",
+    "issued": "2026-06-21",
+    "file": "assets/certificates/AWS Getting Started with DevOps.pdf",
+    "thumbnail": "assets/certificates/previews/aws-getting-started-with-devops.jpg"
+  },
+  {
+    "title": "Introduction to Generative AI - Art of the Possible",
+    "issuer": "AWS Training & Certification",
+    "issued": "2026-06-20",
+    "file": "assets/certificates/AWS Introduction to AI.pdf",
+    "thumbnail": "assets/certificates/previews/aws-introduction-to-ai.jpg"
+  },
+  {
+    "title": "AWS Billing and Cost Management",
+    "issuer": "AWS Training & Certification",
+    "issued": "2026-06-20",
+    "file": "assets/certificates/AWS Billing and cost management.pdf",
+    "thumbnail": "assets/certificates/previews/aws-billing-and-cost-management.jpg"
+  },
+  {
+    "title": "Python for Data Science",
+    "issuer": "Infosys Springboard",
+    "issued": "2025-12-10",
+    "file": "assets/certificates/Data Science.pdf",
+    "thumbnail": "assets/certificates/previews/data-science.jpg"
+  },
+  {
+    "title": "Programming Fundamentals using Python - Part 2",
+    "issuer": "Infosys Springboard",
+    "issued": "2025-12-10",
+    "file": "assets/certificates/Python part 2.pdf",
+    "thumbnail": "assets/certificates/previews/python-part-2.jpg"
+  },
+  {
+    "title": "Programming Fundamentals using Python - Part 1",
+    "issuer": "Infosys Springboard",
+    "issued": "2025-11-06",
+    "file": "assets/certificates/Python-1.pdf",
+    "thumbnail": "assets/certificates/previews/python-1.jpg"
+  },
+  {
+    "title": "Software Engineering Job Simulation",
+    "issuer": "JPMorgan Chase & Co. · Forage",
+    "issued": "2025-11-02",
+    "file": "assets/certificates/JPMC.pdf",
+    "thumbnail": "assets/certificates/previews/jpmc.jpg"
+  },
+  {
+    "title": "Data Structures and Performance",
+    "issuer": "University of California San Diego · Coursera",
+    "issued": "2025-10-30",
+    "file": "assets/certificates/Coursera  DSA and Perormance.pdf",
+    "thumbnail": "assets/certificates/previews/coursera-dsa-and-perormance.jpg",
+    "credentialUrl": "https://coursera.org/verify/150PTRWSDY8Q"
+  },
+  {
+    "title": "Java (Basic)",
+    "issuer": "HackerRank",
+    "issued": "2025-09-24",
+    "file": "assets/certificates/java_basic certificate.pdf",
+    "thumbnail": "assets/certificates/previews/java-basic-certificate.jpg"
+  },
+  {
+    "title": "HTML5 - The Language",
+    "issuer": "Infosys Springboard",
+    "issued": "2025-09-22",
+    "file": "assets/certificates/HTML5.pdf",
+    "thumbnail": "assets/certificates/previews/html5.jpg"
+  }
+]

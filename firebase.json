@@ -2,11 +2,14 @@
   "hosting": {
     "site": "priyanshu-sharma-portfolio",
     "public": ".",
+    "predeploy": "node scripts/sync-certificates.cjs",
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**",
       "backend/**",
+      "assets/certificates/.archive/**",
+      "scripts/**",
       "package*.json"
     ]
   }

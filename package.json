@@ -4,7 +4,9 @@
   "description": "Personal Portfolio & Developer Showcase for Priyanshu Sharma",
   "private": true,
   "scripts": {
-    "test": "node --test js/graphql-client.test.cjs"
+    "test": "node --test js/*.test.cjs scripts/*.test.cjs",
+    "certificates:sync": "node scripts/sync-certificates.cjs",
+    "certificates:watch": "node scripts/sync-certificates.cjs --watch"
   },
   "dependencies": {
     "octokit": "^5.0.5"
