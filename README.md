@@ -11,14 +11,6 @@
 
 ---
 
-## Live Links
-
-- **Frontend Deployment:** [priyanshu-sharma-portfolio.web.app](https://priyanshu-sharma-portfolio.web.app)
-- **Flagship Project (Vidyut):** [vidyut1-1.web.app](https://vidyut1-1.web.app/)
-- **Backend API (Cloud Run):** `https://portfolio-api-1026847531254.asia-south1.run.app/graphql`
-
----
-
 ## Architectural Overview
 
 ```
@@ -331,7 +323,7 @@ gcloud run services update portfolio-api \
 *Computer Science & Engineering, PSIT Kanpur (Class of 2028)*
 
 - **GitHub:** [@cs1m2414238](https://github.com/cs1m2414238)
-- **LinkedIn:** [linkedin.com/in/priyanshu](https://linkedin.com/in/priyanshu)
+- **LinkedIn:** [linkedin.com/in/priyanshu](https://www.linkedin.com/in/priyanshu-sharma-b85b8a335/)
 - **YouTube:** [@PriyanshuSharma-l7r](https://www.youtube.com/@PriyanshuSharma-l7r)
 - **Dev.to:** [dev.to/priyanshu_sharma_a2be186a](https://dev.to/priyanshu_sharma_a2be186a)
 
