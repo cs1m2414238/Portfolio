@@ -332,7 +332,8 @@ test("repeated refresh calls share one in-flight request", async () => {
     return new Promise(resolve => { finishRequest = resolve; });
   });
   const firstRequest = runInContext("loadGraphQLCodingProfiles()", client.context);
-  await runInContext("loadGraphQLCodingProfiles()", client.context);
+  const secondRequest = runInContext("loadGraphQLCodingProfiles()", client.context);
+  assert.equal(secondRequest, firstRequest);
   assert.equal(requests, 1);
   finishRequest({ ok: true, json: async () => ({ data: {
     codingProfiles: [{ platform: "LEETCODE", problemsSolved: 356 }]

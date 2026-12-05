@@ -481,13 +481,14 @@
     <section class="section" id="stats-panel-section">
       <div class="section-heading coding-profiles-heading reveal">
         <h2>Coding Profiles</h2>
-        <button class="profiles-refresh-button" id="coding-profiles-refresh" type="button" aria-label="Refresh coding profiles" title="Refresh coding profiles">
+        <button class="profiles-refresh-button" id="coding-profiles-refresh" type="button">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20 7v5h-5M4 17v-5h5" />
             <path d="M6.1 7a7 7 0 0 1 11.5-1L20 9M4 15l2.4 3A7 7 0 0 0 17.9 17" />
           </svg>
+          <span>Refresh stats</span>
         </button>
-        <span class="profiles-refresh-announcement" id="coding-profiles-refresh-status" role="status" aria-live="polite"></span>
+        <p class="profiles-refresh-status" id="coding-profiles-refresh-status" role="status"></p>
       </div>
 
       <!-- Competitive programming platform cards -->
@@ -845,6 +846,9 @@
         <div class="contact-info">
           <h2 class="contact-title">Get In Touch</h2>
           <p class="contact-description">Open to internships, freelance projects, and full-time opportunities. Let's build something great together.</p>
+          <a class="contact-email" id="contact-email" href="mailto:2k24.cs1m.2414238@gmail.com">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i> 2k24.cs1m.2414238@gmail.com
+          </a>
 
           <div class="contact-connections" role="group" aria-labelledby="connect-title">
             <h3 id="connect-title" class="connect-title">Connect Elsewhere</h3>
@@ -926,16 +930,16 @@
       <div class="footer-socials">
         <a href="https://github.com/cs1m2414238" target="_blank" rel="noopener" aria-label="GitHub"><i
             class="fa-brands fa-github"></i></a>
-        <a href="https://linkedin.com/in/priyanshu" target="_blank" rel="noopener" aria-label="LinkedIn"><i
+        <a href="https://www.linkedin.com/in/priyanshu-sharma-b85b8a335/" target="_blank" rel="noopener" aria-label="LinkedIn"><i
             class="fa-brands fa-linkedin"></i></a>
-        <a href="https://x.com/cs1m2414238" target="_blank" rel="noopener" aria-label="X"><i
-            class="fa-brands fa-x-twitter"></i></a>    
+        <a href="https://x.com/priyanshu1CS" target="_blank" rel="noopener" aria-label="X"><i
+            class="fa-brands fa-x-twitter"></i></a>
       </div>
     </div>
   </footer>
 
   <!-- Terminal Popup -->
-  <div class="terminal-popup" id="terminalPopup" aria-hidden="true">
+  <div class="terminal-popup" id="terminalPopup" aria-hidden="true" inert>
     <div class="terminal-window">
       <div class="terminal-header">
         <div class="terminal-dots">
@@ -946,14 +950,11 @@
         <span class="terminal-title">priyanshu@portfolio: ~ (bash)</span>
       </div>
       <div class="terminal-body" id="terminalBody">
-        <div class="terminal-history" id="terminalHistory">
-          <div class="terminal-row"><span class="prompt">priyanshu@portfolio:~$</span> <span class="typed-command"></span></div>
-        </div>
-        <div class="terminal-input-row" style="display: none;">
-          <span class="prompt">priyanshu@portfolio:~$</span>
-          <span class="input-text"></span><span class="terminal-cursor"></span>
-          <input type="text" class="terminal-hidden-input" id="terminalHiddenInput" autocomplete="off" spellcheck="false" aria-label="Terminal Input">
-        </div>
+        <div class="terminal-history" id="terminalHistory" role="log" aria-label="Terminal output"></div>
+        <form class="terminal-input-row" id="terminalForm">
+          <span class="prompt" aria-hidden="true">priyanshu@portfolio:~$</span>
+          <input type="text" class="terminal-input" id="terminalInput" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Terminal command">
+        </form>
       </div>
       <div class="terminal-resize-handle"></div>
     </div>

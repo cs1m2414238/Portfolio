@@ -2,73 +2,28 @@ window.openPopup = function() {
   const popup = document.getElementById("terminalPopup");
   const scrim = document.getElementById("popupScrim");
   const historyEl = document.getElementById("terminalHistory");
-  const inputRow = popup?.querySelector(".terminal-input-row");
-  const hiddenInput = document.getElementById("terminalHiddenInput");
-  const inputTextSpan = popup?.querySelector(".terminal-input-row .input-text");
-  
-  if (!popup || !scrim || !historyEl) return;
-  
+  const input = document.getElementById("terminalInput");
+  const terminalBody = document.getElementById("terminalBody");
+  const windowEl = popup?.querySelector(".terminal-window");
+  if (!popup || !scrim || !historyEl || !input || !terminalBody || !windowEl) return;
+
+  // Start each session centered, with the default window size.
+  for (const property of ["left", "top", "transform", "margin"]) {
+    popup.style[property] = "";
+  }
+  windowEl.style.width = "";
+  windowEl.style.height = "";
+  terminalBody.style.maxHeight = "";
+  terminalBody.scrollTop = 0;
+  historyEl.innerHTML = '<div class="terminal-row">Terminal ready. Type <span class="info">help</span> for commands.</div>';
+  input.value = "";
+
   document.body.style.overflow = "hidden";
   popup.classList.add("is-open");
   scrim.classList.add("is-open");
+  popup.inert = false;
   popup.setAttribute("aria-hidden", "false");
-  
-  // Hide input row during boot sequence
-  if (inputRow) inputRow.style.display = "none";
-  if (hiddenInput) {
-    hiddenInput.value = "";
-  }
-  if (inputTextSpan) {
-    inputTextSpan.textContent = "";
-  }
-  
-  // Initialize history log with starting prompt and command
-  historyEl.innerHTML = '<div class="terminal-row"><span class="prompt">priyanshu@portfolio:~$</span> <span class="typed-command"></span></div>';
-  
-  const lines = [
-    { text: "Starting the terminal...", type: "input", delay: 200 },
-    { text: "* Initializing dashboard diagnostics...", type: "output", delay: 700 },
-    { text: "* Server Status: ACTIVE (Listening on port 5000)", type: "output", delay: 1200 },
-    { text: "* System Health Check: 100% stable", type: "output", delay: 1700 },
-    { text: "* LeetCode Statistics: Synchronized (OK)", type: "output", delay: 2100 },
-    { text: "Welcome back, Priyanshu.", type: "output", delay: 2500 }
-  ];
-  
-  const typedSpan = historyEl.querySelector(".typed-command");
-  let commandText = lines[0].text;
-  let charIdx = 0;
-  
-  function typeCommand() {
-    if (charIdx < commandText.length) {
-      if (typedSpan) typedSpan.textContent += commandText.charAt(charIdx);
-      charIdx++;
-      setTimeout(typeCommand, 60);
-    } else {
-      lines.slice(1).forEach((line, index) => {
-        setTimeout(() => {
-          const div = document.createElement("div");
-          div.className = "terminal-row";
-          div.innerHTML = `<span class="output">${line.text}</span>`;
-          historyEl.appendChild(div);
-          
-          const bodyEl = document.getElementById("terminalBody");
-          if (bodyEl) bodyEl.scrollTop = bodyEl.scrollHeight;
-
-          // On last line, show the interactive input prompt
-          if (index === lines.length - 2) {
-            setTimeout(() => {
-              if (inputRow) inputRow.style.display = "flex";
-              if (hiddenInput) {
-                hiddenInput.focus();
-              }
-            }, 300);
-          }
-        }, line.delay - lines[0].delay);
-      });
-    }
-  }
-  
-  setTimeout(typeCommand, lines[0].delay);
+  input.focus({ preventScroll: true });
 };
 
 window.closePopup = function() {
@@ -78,23 +33,8 @@ window.closePopup = function() {
   document.body.style.overflow = "";   // to prevent scroll of main page 
   popup.classList.remove("is-open");
   scrim.classList.remove("is-open");
+  popup.inert = true;
   popup.setAttribute("aria-hidden", "true");
-  
-  // Clear dragged/resized inline coordinates so it centers properly next time
-  setTimeout(() => {
-    popup.style.left = "";
-    popup.style.top = "";
-    popup.style.transform = "";
-    popup.style.margin = "";
-    
-    const windowEl = popup.querySelector(".terminal-window");
-    if (windowEl) {
-      windowEl.style.width = "";
-      windowEl.style.height = "";
-      const bodyEl = windowEl.querySelector(".terminal-body");
-      if (bodyEl) bodyEl.style.maxHeight = "";
-    }
-  }, 300);
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -206,7 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const maxWidth = window.innerWidth * 0.95;
     const maxHeight = window.innerHeight * 0.85;
 
-    const newWidth = Math.max(320, Math.min(width, maxWidth));
+    const newWidth = Math.min(maxWidth, Math.max(320, width));
     const newHeight = Math.max(200, Math.min(height, maxHeight));
 
     windowEl.style.width = `${newWidth}px`;
@@ -278,31 +218,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   // Command execution and input handling
-  const hiddenInput = document.getElementById("terminalHiddenInput");
-  const inputTextSpan = popup.querySelector(".terminal-input-row .input-text");
+  const form = document.getElementById("terminalForm");
+  const input = document.getElementById("terminalInput");
   const historyEl = document.getElementById("terminalHistory");
   const terminalBody = document.getElementById("terminalBody");
 
-  if (!hiddenInput || !inputTextSpan || !historyEl || !terminalBody) return;
+  if (!form || !input || !historyEl || !terminalBody) return;
 
-  let cmdHistory = [];
+  const cmdHistory = [];
   let historyIndex = -1;
 
-  // Focus input on window click
-  windowEl.addEventListener("click", () => {
-    hiddenInput.focus();
+  terminalBody.addEventListener("click", event => {
+    if (event.target === terminalBody) input.focus({ preventScroll: true });
   });
 
-  // Sync virtual text display with hidden input
-  hiddenInput.addEventListener("input", () => {
-    inputTextSpan.textContent = hiddenInput.value;
+  historyEl.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#"]');
+    const section = link && document.getElementById(link.hash.slice(1));
+    if (!section) return;
+    event.preventDefault();
+    window.closePopup();
+    section.scrollIntoView({ behavior: "smooth" });
   });
 
-  // Handle Command Line Key Events
-  hiddenInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      const command = hiddenInput.value.trim();
-      executeCommand(command);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    executeCommand(input.value.trim());
+  });
+
+  input.addEventListener("keydown", e => {
+    if (e.isComposing) return;
+
+    if (e.key === "Escape") {
+      window.closePopup();
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       if (cmdHistory.length === 0) return;
@@ -312,32 +260,29 @@ document.addEventListener("DOMContentLoaded", () => {
       } else if (historyIndex > 0) {
         historyIndex--;
       }
-      hiddenInput.value = cmdHistory[historyIndex];
-      inputTextSpan.textContent = hiddenInput.value;
+      input.value = cmdHistory[historyIndex];
     } else if (e.key === "ArrowDown") {
       e.preventDefault();
       if (historyIndex === -1) return;
       
       if (historyIndex < cmdHistory.length - 1) {
         historyIndex++;
-        hiddenInput.value = cmdHistory[historyIndex];
+        input.value = cmdHistory[historyIndex];
       } else {
         historyIndex = -1;
-        hiddenInput.value = "";
+        input.value = "";
       }
-      inputTextSpan.textContent = hiddenInput.value;
     }
   });
 
   function executeCommand(cmdText) {
-    hiddenInput.value = "";
-    inputTextSpan.textContent = "";
+    input.value = "";
     historyIndex = -1;
 
     // Append user command to history log
     const promptRow = document.createElement("div");
     promptRow.className = "terminal-row";
-    promptRow.innerHTML = `<span class="prompt">priyanshu@portfolio:~$</span> <span>${escapeHTML(cmdText)}</span>`;
+    promptRow.innerHTML = `<span class="prompt">priyanshu@portfolio:~$</span> <bdi dir="ltr">${escapeHTML(cmdText)}</bdi>`;
     historyEl.appendChild(promptRow);
 
     if (cmdText.trim() === "") {
@@ -358,7 +303,8 @@ document.addEventListener("DOMContentLoaded", () => {
   - <span class="info">about</span>: Learn more about Priyanshu Sharma<br>
   - <span class="info">skills</span>: Display core programming stack & tools<br>
   - <span class="info">projects</span>: List featured software engineering work<br>
-  - <span class="info">stats</span>: Show competitive programming statistics<br>
+  - <span class="info">stats</span>: Show problems solved by platform<br>
+  - <span class="info">stats refresh</span>: Refresh coding profile stats<br>
   - <span class="info">github</span>: View GitHub profile & repositories<br>
   - <span class="info">contact</span>: Print contact information<br>
   - <span class="info">theme</span>: Toggle portfolio dark/light theme mode<br>
@@ -412,53 +358,67 @@ A Software Developer pursuing a Bachelor of Technology in Computer Science & Eng
         break;
 
       case "stats":
-        output = `<strong>Competitive Programming Stats:</strong><br>
----------------------------------------------<br>
-- LeetCode Rating: <span class="success">1,847</span> (Knight Status, Top 4.8%)<br>
-- Problems Solved: <span class="success">387</span><br>
-- Acceptance Rate: <span class="info">68.4%</span><br>
-- Global Rank: <span class="success">48,312</span><br><br>
-Scrolling to stats dashboard...`;
-        const statsSec = document.getElementById("stats-panel-section");
-        if (statsSec) {
-          statsSec.scrollIntoView({ behavior: "smooth" });
+        if (args[1]?.toLowerCase() === "refresh") {
+          const refreshOutput = printOutput("Refreshing profiles…");
+          refreshOutput.setAttribute("role", "status");
+          loadGraphQLCodingProfiles().then(() => {
+            if (!refreshOutput.isConnected || popup.inert) return;
+            refreshOutput.innerHTML = codingStatsOutput();
+            scrollToBottom();
+          });
+        } else {
+          output = codingStatsOutput();
         }
         break;
 
       case "github":
-        output = `<strong>GitHub Profile & Ecosystem:</strong><br>
----------------------------------------------<br>
-- <span class="info">User:</span> Priyanshu Sharma (@cs1m2414238)<br>
-- <span class="info">Repositories:</span> 20+ public repositories<br>
-- <span class="info">Primary Languages:</span> Java, TypeScript, Python, HTML/CSS<br>
-- <span class="info">Profile Link:</span> <a href="https://github.com/cs1m2414238" target="_blank" class="terminal-link">github.com/cs1m2414238</a><br><br>
-Scrolling to GitHub section...`;
-        const ghSec = document.getElementById("github");
-        if (ghSec) {
-          ghSec.scrollIntoView({ behavior: "smooth" });
-        }
+        output = '<a href="#github" class="terminal-link">View GitHub activity and repositories</a>';
         break;
 
-      case "contact":
-        output = `<strong>Contact & Socials:</strong><br>
----------------------------------------------<br>
-- <span class="info">Email:</span> priyanshu@example.com<br>
-- <span class="info">LinkedIn:</span> <a href="https://linkedin.com/" target="_blank" class="terminal-link">linkedin.com/in/priyanshu</a><br>
-- <span class="info">GitHub:</span> <a href="https://github.com/cs1m2414238" target="_blank" class="terminal-link">github.com/cs1m2414238</a>`;
+      case "contact": {
+        const links = document.querySelectorAll("#contact-email, .footer-socials a");
+        const contactLinks = Array.from(links, link => {
+          const terminalLink = link.cloneNode(false);
+          terminalLink.removeAttribute("id");
+          terminalLink.className = "terminal-link";
+          terminalLink.textContent = link.getAttribute("aria-label") || link.textContent.trim();
+          return terminalLink.outerHTML;
+        });
+        output = ['<strong>Contact</strong>', ...contactLinks, '<a href="#contact" class="terminal-link">Open contact form</a>'].join("<br>");
         break;
+      }
 
       default:
         output = `bash: command not found: <span class="error">${escapeHTML(cmd)}</span>. Type <span class="info">help</span> for options.`;
     }
 
-    if (output) {
-      const outputRow = document.createElement("div");
-      outputRow.className = "terminal-row";
-      outputRow.innerHTML = `<span class="output-line">${output}</span>`;
-      historyEl.appendChild(outputRow);
-    }
-
+    if (output) printOutput(output);
     scrollToBottom();
+  }
+
+  function codingStatsOutput() {
+    const cards = document.querySelectorAll(".coding-profile-card");
+    const counts = Array.from(cards, card => {
+      const name = card.querySelector(".platform-name").textContent.trim();
+      const solved = card.querySelector(".metric-block:first-child .metric-val").textContent.trim();
+      return `${escapeHTML(name)}: ${escapeHTML(solved === "-" ? "Unavailable" : solved)}`;
+    });
+    const status = document.getElementById("coding-profiles-refresh-status").textContent;
+    return [
+      "<strong>Problems solved</strong>", ...counts, escapeHTML(status),
+      '<a href="#stats-panel-section" class="terminal-link">View coding profiles</a> or type <span class="info">stats refresh</span>.'
+    ].join("<br>");
+  }
+
+  function printOutput(output) {
+    const row = document.createElement("div");
+    row.className = "terminal-row";
+    const line = document.createElement("span");
+    line.className = "output-line";
+    line.innerHTML = output;
+    row.appendChild(line);
+    historyEl.appendChild(row);
+    return line;
   }
 
   function escapeHTML(str) {

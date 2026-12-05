@@ -9,7 +9,7 @@ const GRAPHQL_ENDPOINT =
 const CODING_PROFILES_TIMEOUT_MS = 30000;
 // Invalidate snapshots with the former rating/rank mapping and hard-coded LeetCode badge.
 const CODING_PROFILES_CACHE_KEY = "portfolio:coding-profiles:v4";
-let codingProfilesRequestInFlight = false;
+let codingProfilesRequest;
 
 // GraphQL Query for all coding profiles in deterministic visual order
 const ALL_CODING_PROFILES_QUERY = `
@@ -68,14 +68,20 @@ async function fetchGraphQLWithTimeout(url, bodyData, timeoutMs = CODING_PROFILE
 /**
  * Fetch fresh profiles on first visit or when the Refresh button is pressed.
  */
-async function loadGraphQLCodingProfiles() {
-  if (codingProfilesRequestInFlight) return;
-  codingProfilesRequestInFlight = true;
+function loadGraphQLCodingProfiles() {
+  codingProfilesRequest ??= fetchAndRenderCodingProfiles().finally(() => {
+    codingProfilesRequest = undefined;
+  });
+  return codingProfilesRequest;
+}
+
+async function fetchAndRenderCodingProfiles() {
   const refreshButton = document.getElementById("coding-profiles-refresh");
   if (refreshButton) {
     refreshButton.disabled = true;
     refreshButton.setAttribute("aria-busy", "true");
   }
+  announceCodingProfiles("Refreshing profiles…");
 
   try {
     const payload = await fetchGraphQLWithTimeout(GRAPHQL_ENDPOINT, {
@@ -96,10 +102,9 @@ async function loadGraphQLCodingProfiles() {
     }
     announceCodingProfiles(`Profiles updated ${new Date(updatedAt).toLocaleString()}.`);
   } catch (err) {
-    announceCodingProfiles("Couldn't refresh profiles. Previously shown values are kept. Try refreshing again.");
+    announceCodingProfiles("Couldn't refresh profiles. Showing previous stats.");
     console.warn("[GraphQL] Profile refresh failed; keeping previously shown values.", err.message);
   } finally {
-    codingProfilesRequestInFlight = false;
     if (refreshButton) {
       refreshButton.disabled = false;
       refreshButton.setAttribute("aria-busy", "false");
@@ -117,22 +122,12 @@ function validCodingProfiles(profiles) {
 
 function announceCodingProfiles(message) {
   const announcement = document.getElementById("coding-profiles-refresh-status");
-  const refreshButton = document.getElementById("coding-profiles-refresh");
   if (announcement) announcement.textContent = message;
-  if (refreshButton) refreshButton.title = message;
 }
 
 async function initializeCodingProfiles() {
   const refreshButton = document.getElementById("coding-profiles-refresh");
-  refreshButton?.addEventListener("click", () => {
-    if (!codingProfilesRequestInFlight && !globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-      refreshButton.animate?.([
-        { transform: "rotate(0deg)" },
-        { transform: "rotate(360deg)" }
-      ], { duration: 500, easing: "cubic-bezier(0.4, 0, 0.2, 1)" });
-    }
-    return loadGraphQLCodingProfiles();
-  });
+  refreshButton?.addEventListener("click", loadGraphQLCodingProfiles);
 
   // A saved profile survives reloads. Only Refresh requests a new snapshot.
   try {
